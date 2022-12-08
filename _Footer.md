@@ -1,3 +1,0 @@
-
-***
-                                                                                                                                **Written by Peter Shulha**
