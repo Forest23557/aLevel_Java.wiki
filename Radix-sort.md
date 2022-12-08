@@ -5,5 +5,3 @@
 4. Working of Radix Sort.
 
 ## About Radix Sort.
-***
-
