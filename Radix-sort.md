@@ -1,8 +1,8 @@
 ![Untitled-1](https://user-images.githubusercontent.com/104914824/206712303-672cdeb9-02e7-4057-8582-1023a6a9d593.png)
 1. [About Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#about-radix-sort).
-2. [Working of Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort/_edit#working-of-radix-sort).
-3. [Radix Sort Complexity](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort/_edit#radix-sort-complexity).
-4. [Radix Sort code in Java](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort/_edit#radix-sort-code-in-java).
+2. [Working of Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#working-of-radix-sort).
+3. [Radix Sort Complexity](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#radix-sort-complexity).
+4. [Radix Sort code in Java](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#radix-sort-code-in-java).
 
 ## About Radix Sort
 Radix sort is a sorting algorithm that sorts the elements by first grouping the individual digits of the same place value. Then, sort the elements according to their increasing/decreasing order.
