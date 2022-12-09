@@ -1,13 +1,149 @@
 ![Untitled-1](https://user-images.githubusercontent.com/104914824/206712303-672cdeb9-02e7-4057-8582-1023a6a9d593.png)
 1. [About Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#about-radix-sort).
-2. Radix Sort Complexity.
-3. Radix Sort code in Java.
-4. Working of Radix Sort.
+2. [Working of Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort/_edit#working-of-radix-sort).
+3. [Radix Sort Complexity](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort/_edit#radix-sort-complexity).
+4. [Radix Sort code in Java](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort/_edit#radix-sort-code-in-java).
 
-## About Radix Sort.
+## About Radix Sort
 Radix sort is a sorting algorithm that sorts the elements by first grouping the individual digits of the same place value. Then, sort the elements according to their increasing/decreasing order.
 
-Suppose, we have an array of 9 elements. First, we will sort elements based on the value of the unit place. Then, we will sort elements based on the value of the tenth place. This process goes on until the last significant place.
+Suppose, we have an array of 9 elements. First, we will find the largest element in the array. Second step, we will sort elements based on the value of the unit place. Then, we will sort elements based on the value of the tenth place. This process goes on until the last significant place.
 
+## Working of Radix Sort
 Let's see how it works with an example. Let's consider the following array:
 > ![](https://www.baeldung.com/wp-content/uploads/2019/09/Array.png)
+
+#### Iteration 1
+Let's start with the digits in ones place:
+> ![](https://www.baeldung.com/wp-content/uploads/2019/09/Before-Iteration-1.png)
+
+After the first iteration, the array now looks like:
+> ![](https://www.baeldung.com/wp-content/uploads/2019/09/After-Iteration-1.png)
+
+#### Iteration 2
+Let's move on to the digits in tens place:
+> ![](https://www.baeldung.com/wp-content/uploads/2019/09/Before-Iteration-2.png)
+
+Now the array looks like:
+> ![](https://www.baeldung.com/wp-content/uploads/2019/09/After-Iteration-2.png)
+
+We can see that the number 7 has occupied the first position in the array because it doesn't have any digit in the tens place. We can also have it if a number has a 0 in the tens place.
+
+#### Iteration 3
+Let's move on to the digits in hundreds place:
+> ![](https://www.baeldung.com/wp-content/uploads/2019/09/Before-Iteration-3.png)
+
+And now we have:
+> ![](https://www.baeldung.com/wp-content/uploads/2019/09/After-Iteration-3.png)
+
+And algorithm stops here because the array is sorted.
+
+## Radix Sort Complexity
+<html>
+<body>
+<!--StartFragment-->
+
+**Time Complexity** |  
+-- | --
+Best | O(n+k)
+Worst | O(n+k)
+Average | O(n+k)
+~ |
+**Space Complexity** | O(n+k)
+
+<!--EndFragment-->
+</body>
+</html>
+
+Since radix sort is a non-comparative algorithm, it has advantages over comparative sorting algorithms.
+
+For the radix sort that uses counting sort as an intermediate stable sort, the time complexity is **O(d^(n+k))**. Here, **d** is the number cycle and **O(n+k)** is the time complexity of counting sort. Thus, radix sort has linear time complexity which is better than **O(n*log n)** of comparative sorting algorithms.
+
+If we take very large digit numbers (fully filled int or long) then it can perform in linear time however the intermediate sort takes large space. This makes radix sort space inefficient. This is the reason why this sort is not used in software libraries.
+
+## Radix Sort code in Java
+`
+
+    // A utility function to get maximum value in array
+    static int getMax(int[] array, int n) {
+        int max = array[0];
+        for (int i = 1; i < n; i++) {
+            if (array[i] > max) {
+                max = array[i];
+            }
+        }
+        return max;
+    }
+
+    // A function to do counting sort of array according to
+    // the digit represented by placeValue.
+    static void countSort(int[] array, int placeValue) {
+        int range = 10; // decimal system, numbers from 0-9
+        int length = array.length;
+        int[] output = new int[length]; // output array
+        int i;
+        int[] frequency = new int[10];
+
+        Arrays.fill(frequency, 0);
+
+        // calculate the frequency of digits
+        for (i = 0; i < length; i++) {
+            int digit = (array[i] / placeValue) % range;
+            frequency[digit]++;
+        }
+
+        // Change frequency[i] so that frequency[i] now contains
+        // actual position of this digit in output
+        for (i = 1; i < 10; i++) {
+            frequency[i] += frequency[i - 1];
+        }
+
+        // Build the output array
+        for (i = length - 1; i >= 0; i--) {
+            int digit = (array[i] / placeValue) % range;
+            output[frequency[digit] - 1] = array[i];
+            frequency[digit]--;
+        }
+
+        // Copy the output array to array[], so that array[] now
+        // contains sorted numbers according to current
+        // digit
+        for (i = 0; i < length; i++) {
+            array[i] = output[i];
+        }
+    }
+
+    // The main function to that sorts arr
+    // using Radix Sort
+    static void radixSort(int[] arr) {
+        int length = arr.length;
+
+        // Find the maximum number to know number of digits
+        int max = getMax(arr, length);
+
+        // Do counting sort for every digit. Note that
+        // instead of passing digit number, exp is passed.
+        // exp is 10^i where i is current digit number
+        for (int placeValue = 1; max / placeValue > 0; placeValue *= 10) {
+            countSort(arr, placeValue);
+        }
+    }
+
+    // A utility function to print an array
+    static void print(int[] array) {
+        System.out.println(Arrays.toString(array));
+    }
+
+    // Main driver method
+    public static void main(String[] args) {
+        int[] array = {387, 468, 134, 123, 68, 221, 769, 37, 7};
+        
+        // Showing the array before sorting       
+        print(array);
+
+        // Function Call
+        radixSort(array);
+        print(array);
+    }
+
+`
