@@ -65,9 +65,10 @@ If we take very large digit numbers (fully filled int or long) then it can perfo
 `
 
     // A utility function to get maximum value in array
-    static int getMax(int[] array, int n) {
+    static int getMax(int[] array) {
         int max = array[0];
-        for (int i = 1; i < n; i++) {
+        int length = array.length;
+        for (int i = 1; i < length; i++) {
             if (array[i] > max) {
                 max = array[i];
             }
@@ -105,7 +106,7 @@ If we take very large digit numbers (fully filled int or long) then it can perfo
             frequency[digit]--;
         }
 
-        // Copy the output array to array[], so that array[] now
+        // Copy the output array to array, so that array now
         // contains sorted numbers according to current
         // digit
         for (i = 0; i < length; i++) {
@@ -113,19 +114,19 @@ If we take very large digit numbers (fully filled int or long) then it can perfo
         }
     }
 
-    // The main function to that sorts arr
+    // The main function to that sorts array
     // using Radix Sort
-    static void radixSort(int[] arr) {
-        int length = arr.length;
+    static void radixSort(int[] array) {
+        int length = array.length;
 
         // Find the maximum number to know number of digits
-        int max = getMax(arr, length);
+        int max = getMax(array);
 
         // Do counting sort for every digit. Note that
-        // instead of passing digit number, exp is passed.
-        // exp is 10^i where i is current digit number
+        // instead of passing digit number, placeValue is passed.
+        // placeValue is 10^i where i is current digit number
         for (int placeValue = 1; max / placeValue > 0; placeValue *= 10) {
-            countSort(arr, placeValue);
+            countSort(array, placeValue);
         }
     }
 
