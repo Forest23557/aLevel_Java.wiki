@@ -1,4 +1,4 @@
-![Untitled-1](https://user-images.githubusercontent.com/104914824/206712303-672cdeb9-02e7-4057-8582-1023a6a9d593.png)
+![Untitled-1](https://user-images.githubusercontent.com/104914824/207628713-dba3ac2e-6a8a-4e09-a582-85385d1bc5e5.png)
 1. [About Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#about-radix-sort).
 2. [Working of Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#working-of-radix-sort).
 3. [Radix Sort Complexity](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#radix-sort-complexity).
