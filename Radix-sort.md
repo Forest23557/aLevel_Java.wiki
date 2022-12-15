@@ -1,15 +1,16 @@
 ![Untitled-1](https://user-images.githubusercontent.com/104914824/207628713-dba3ac2e-6a8a-4e09-a582-85385d1bc5e5.png)
+## Table of contents
 1. [About Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#about-radix-sort).
 2. [Working of Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#working-of-radix-sort).
 3. [Radix Sort Complexity](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#radix-sort-complexity).
 4. [Radix Sort code in Java](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#radix-sort-code-in-java).
 
-## About Radix Sort
+## [About Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#table-of-contents)
 Radix sort is a sorting algorithm that sorts the elements by first grouping the individual digits of the same place value. Then, sort the elements according to their increasing/decreasing order.
 
 Suppose, we have an array of 9 elements. First, we will find the largest element in the array. Second step, we will sort elements based on the value of the unit place. Then, we will sort elements based on the value of the tenth place. This process goes on until the last significant place.
 
-## Working of Radix Sort
+## [Working of Radix Sort](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#table-of-contents)
 Let's see how it works with an example. Let's consider the following array:
 > ![](https://www.baeldung.com/wp-content/uploads/2019/09/Array.png)
 
@@ -38,7 +39,7 @@ And now we have:
 
 And algorithm stops here because the array is sorted.
 
-## Radix Sort Complexity
+## [Radix Sort Complexity](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#table-of-contents)
 <html>
 <body>
 <!--StartFragment-->
@@ -60,7 +61,7 @@ What if we make the value of b larger? What should be the value of b to make the
 
 If we take very large digit numbers or the number of other bases like 32-bit and 64-bit numbers then it can perform in linear time however the intermediate sort takes large space. This makes radix sort space inefficient. This is the reason why this sort is not used in software libraries.
 
-## Radix Sort code in Java
+## [Radix Sort code in Java](https://github.com/Forest23557/aLevel_Java/wiki/Radix-sort#table-of-contents)
 `
 
     // A utility function to get maximum value in array
