@@ -45,21 +45,20 @@ And algorithm stops here because the array is sorted.
 
 **Time Complexity** |  
 -- | --
-Best | O(n+k)
-Worst | O(n+k)
-Average | O(n+k)
+Best | O(n+b)
+Worst | O(n+b)
+Average | O(n+b)
 ~ |
-**Space Complexity** | O(n+k)
+**Space Complexity** | O(n+b)
 
 <!--EndFragment-->
 </body>
 </html>
 
-Since radix sort is a non-comparative algorithm, it has advantages over comparative sorting algorithms.
+Let there be d digits in input integers. Radix Sort takes O(d*(n+b)) time where b is the base for representing numbers, for example, for the decimal system, b is 10. What is the value of d? If k is the maximum possible value, then d would be O(log_b_(k)). So overall time complexity is O((n+b) * log_b_(k)). Which looks more than the time complexity of comparison-based sorting algorithms for a large k. Let us first limit k. Let k <= nc where c is a constant. In that case, the complexity becomes O(nLogb(n)). But it still doesn’t beat comparison-based sorting algorithms. 
+What if we make the value of b larger? What should be the value of b to make the time complexity linear? If we set b as n, we get the time complexity as O(n). In other words, we can sort an array of integers with a range from 1 to nc if the numbers are represented in base n (or every digit takes log_2_(n) bits).
 
-For the radix sort that uses counting sort as an intermediate stable sort, the time complexity is **O(d^(n+k))**. Here, **d** is the number cycle and **O(n+k)** is the time complexity of counting sort. Thus, radix sort has linear time complexity which is better than **O(n*log n)** of comparative sorting algorithms.
-
-If we take very large digit numbers (fully filled int or long) then it can perform in linear time however the intermediate sort takes large space. This makes radix sort space inefficient. This is the reason why this sort is not used in software libraries.
+If we take very large digit numbers or the number of other bases like 32-bit and 64-bit numbers then it can perform in linear time however the intermediate sort takes large space. This makes radix sort space inefficient. This is the reason why this sort is not used in software libraries.
 
 ## Radix Sort code in Java
 `
