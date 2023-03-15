@@ -8,8 +8,8 @@
 
 ## [Create a car](https://github.com/Forest23557/aLevel_Java/wiki/REST-(Endpoints)#table-of-contents)
 * Method: POST,
-* URL: https://www.car-shops.com/shop-1/1.0/car,
-* URI: POST/shop-1/1.0/car,
+* URL: https://www.car-shops.com/1.0/shop-1/cars,
+* URI: POST/1.0/shop-1/cars,
 * Parameters: none,
 * Body: 
 > `{
@@ -27,3 +27,16 @@
 * Response status: 200 OK
 
 ## [Show a certain car](https://github.com/Forest23557/aLevel_Java/wiki/REST-(Endpoints)#table-of-contents)
+* Method: GET,
+* URL: https://www.car-shops.com/1.0/shop-1/cars?id=201aa6f6-7779-4819-abc3-496410f2a2cd,
+* URI: GET/1.0/shop-1/cars?id=201aa6f6-7779-4819-abc3-496410f2a2cd,
+* Parameters: id=201aa6f6-7779-4819-abc3-496410f2a2cd,
+* Body: none,
+* Response:
+> `{
+> "id":"201aa6f6-7779-4819-abc3-496410f2a2cd",
+> "manufacturer":"Audi",
+> "color":"Black",
+> "price":"25000"
+> }`,
+* Response status: 200 OK
